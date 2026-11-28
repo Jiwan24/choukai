@@ -32,8 +32,7 @@ export default function Footer() {
           <div>
             <div className={styles.colTitle}>Tentang</div>
             <p className={styles.desc}>
-              Dibuat untuk mendukung belajar mandiri melalui percakapan sehari-hari
-              dari Bab 3, 5, dan 7.
+              Dibuat untuk mendukung belajar mandiri melalui percakapan sehari-hari.
             </p>
           </div>
         </div>
