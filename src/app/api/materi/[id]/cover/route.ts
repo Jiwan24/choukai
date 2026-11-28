@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import path from "path";
-import fs from "fs/promises";
+import { supabase } from "@/lib/supabase";
 import { getMateri, saveMateri } from "@/lib/store";
 
 type Params = { params: Promise<{ id: string }> };
@@ -16,22 +15,13 @@ const EXT_BY_TYPE: Record<string, string> = {
   "image/gif": ".gif",
 };
 
-const COVER_DIR = path.join(process.cwd(), "public", "covers");
-
 function extFrom(file: File): string | null {
   if (EXT_BY_TYPE[file.type]) return EXT_BY_TYPE[file.type];
   const m = /\.(jpe?g|png|webp|avif|gif)$/i.exec(file.name);
   return m ? `.${m[1].toLowerCase().replace("jpeg", "jpg")}` : null;
 }
 
-/** Hapus file cover lama (hanya di dalam public/covers). */
-async function removeCoverFile(coverUrl: string | null) {
-  if (!coverUrl?.startsWith("/covers/")) return;
-  const filePath = path.join(process.cwd(), "public", coverUrl);
-  await fs.rm(filePath, { force: true });
-}
-
-// POST /api/materi/[id]/cover — ungah foto cover untuk materi
+// POST /api/materi/[id]/cover — upload foto cover ke Supabase Storage
 // Body: multipart/form-data, field "file"
 export async function POST(req: Request, { params }: Params) {
   const { id } = await params;
@@ -65,24 +55,43 @@ export async function POST(req: Request, { params }: Params) {
     return NextResponse.json({ error: "file terlalu besar (maks 8 MB)" }, { status: 413 });
   }
 
-  const safeId = id.replace(/[^a-zA-Z0-9-_]/g, "");
-  const safeName = `${safeId}-${Date.now()}${ext}`;
-
-  await fs.mkdir(COVER_DIR, { recursive: true });
-  const bytes = Buffer.from(await file.arrayBuffer());
-  await fs.writeFile(path.join(COVER_DIR, safeName), bytes);
-
-  // Bersihkan cover lama bila berbeda
-  if (materi.coverUrl && materi.coverUrl !== `/covers/${safeName}`) {
-    await removeCoverFile(materi.coverUrl);
+  // Hapus cover lama jika ada
+  if (materi.coverUrl) {
+    const oldPath = materi.coverUrl.split("/").pop();
+    if (oldPath) {
+      await supabase.storage.from("covers").remove([oldPath]);
+    }
   }
 
-  const coverUrl = `/covers/${safeName}`;
+  // Upload ke Supabase Storage
+  const safeId = id.replace(/[^a-zA-Z0-9-_]/g, "");
+  const safeName = `${safeId}_${Date.now()}${ext}`;
+  const bytes = await file.arrayBuffer();
+
+  const { data, error } = await supabase.storage
+    .from("covers")
+    .upload(safeName, bytes, {
+      contentType: file.type,
+      upsert: false,
+    });
+
+  if (error) {
+    console.error("Supabase upload error:", error);
+    return NextResponse.json(
+      { error: "gagal upload file: " + error.message },
+      { status: 500 }
+    );
+  }
+
+  // Get public URL
+  const { data: urlData } = supabase.storage.from("covers").getPublicUrl(data.path);
+  const coverUrl = urlData.publicUrl;
+
   const updated = await saveMateri({ ...materi, coverUrl, updatedAt: new Date().toISOString() });
   return NextResponse.json({ coverUrl, materi: updated }, { status: 201 });
 }
 
-// DELETE /api/materi/[id]/cover — hapus foto cover yang terhubung
+// DELETE /api/materi/[id]/cover — hapus foto cover dari Supabase Storage
 export async function DELETE(_req: Request, { params }: Params) {
   const { id } = await params;
   const materi = await getMateri(id);
@@ -90,7 +99,12 @@ export async function DELETE(_req: Request, { params }: Params) {
     return NextResponse.json({ error: "materi tidak ditemukan" }, { status: 404 });
   }
 
-  await removeCoverFile(materi.coverUrl);
+  if (materi.coverUrl) {
+    const fileName = materi.coverUrl.split("/").pop();
+    if (fileName) {
+      await supabase.storage.from("covers").remove([fileName]);
+    }
+  }
 
   const updated = await saveMateri({ ...materi, coverUrl: null, updatedAt: new Date().toISOString() });
   return NextResponse.json(updated);

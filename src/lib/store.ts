@@ -1,56 +1,139 @@
-import fs from "fs/promises";
-import path from "path";
+import { supabase } from "./supabase";
 import type { Materi } from "./types";
 
-// Penyimpanan berbasis file JSON sederhana — mudah diedit manual
-// dan tidak butuh database eksternal. Semua mutasi ditulis atomik.
+// Penyimpanan menggunakan Supabase (Postgres database)
+// Data materi disimpan di table 'materi'
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const DATA_FILE = path.join(DATA_DIR, "materi.json");
+type MateriRow = {
+  id: string;
+  bab: number;
+  judul: string;
+  deskripsi: string;
+  konteks: string;
+  cover_url: string | null;
+  audio_url: string | null;
+  draft: boolean;
+  questions: any;
+  naskah: any;
+  penjelasan: string;
+  bunpou: any;
+  kotoba: any;
+  created_at: string;
+  updated_at: string;
+};
 
-async function ensureDataDir() {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+function rowToMateri(row: MateriRow): Materi {
+  return {
+    id: row.id,
+    bab: row.bab,
+    judul: row.judul,
+    deskripsi: row.deskripsi,
+    konteks: row.konteks,
+    coverUrl: row.cover_url,
+    audioUrl: row.audio_url,
+    draft: row.draft,
+    questions: row.questions || [],
+    naskah: row.naskah || [],
+    penjelasan: row.penjelasan,
+    bunpou: row.bunpou || [],
+    kotoba: row.kotoba || [],
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+function materiToRow(materi: Materi): Partial<MateriRow> {
+  return {
+    id: materi.id,
+    bab: materi.bab,
+    judul: materi.judul,
+    deskripsi: materi.deskripsi,
+    konteks: materi.konteks,
+    cover_url: materi.coverUrl,
+    audio_url: materi.audioUrl,
+    draft: materi.draft,
+    questions: materi.questions,
+    naskah: materi.naskah,
+    penjelasan: materi.penjelasan,
+    bunpou: materi.bunpou,
+    kotoba: materi.kotoba,
+    updated_at: materi.updatedAt,
+  };
 }
 
 export async function readMateri(): Promise<Materi[]> {
-  try {
-    const raw = await fs.readFile(DATA_FILE, "utf-8");
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Materi[]) : [];
-  } catch {
+  const { data, error } = await supabase
+    .from("materi")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Error reading materi:", error);
     return [];
   }
-}
 
-export async function writeMateri(items: Materi[]): Promise<void> {
-  await ensureDataDir();
-  const tmp = DATA_FILE + ".tmp";
-  await fs.writeFile(tmp, JSON.stringify(items, null, 2), "utf-8");
-  await fs.rename(tmp, DATA_FILE);
+  return (data as MateriRow[]).map(rowToMateri);
 }
 
 export async function getMateri(id: string): Promise<Materi | undefined> {
-  const items = await readMateri();
-  return items.find((m) => m.id === id);
+  const { data, error } = await supabase
+    .from("materi")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error || !data) {
+    return undefined;
+  }
+
+  return rowToMateri(data as MateriRow);
 }
 
 export async function saveMateri(materi: Materi): Promise<Materi> {
-  const items = await readMateri();
-  const idx = items.findIndex((m) => m.id === materi.id);
   const now = new Date().toISOString();
-  if (idx >= 0) {
-    items[idx] = { ...materi, updatedAt: now };
+  const existing = await getMateri(materi.id);
+
+  if (existing) {
+    // Update existing
+    const { data, error } = await supabase
+      .from("materi")
+      .update({ ...materiToRow(materi), updated_at: now })
+      .eq("id", materi.id)
+      .select()
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to update materi: ${error.message}`);
+    }
+
+    return rowToMateri(data as MateriRow);
   } else {
-    items.push({ ...materi, createdAt: now, updatedAt: now });
+    // Insert new
+    const { data, error } = await supabase
+      .from("materi")
+      .insert({
+        ...materiToRow(materi),
+        created_at: now,
+        updated_at: now,
+      })
+      .select()
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to insert materi: ${error.message}`);
+    }
+
+    return rowToMateri(data as MateriRow);
   }
-  await writeMateri(items);
-  return idx >= 0 ? items[idx] : items[items.length - 1];
 }
 
 export async function deleteMateri(id: string): Promise<boolean> {
-  const items = await readMateri();
-  const next = items.filter((m) => m.id !== id);
-  if (next.length === items.length) return false;
-  await writeMateri(next);
+  const { error } = await supabase.from("materi").delete().eq("id", id);
+
+  if (error) {
+    console.error("Error deleting materi:", error);
+    return false;
+  }
+
   return true;
 }

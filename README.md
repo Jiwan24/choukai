@@ -1,29 +1,43 @@
-# Choukai Time!（ちょうかいタイム） — Backend
+# Choukai Time!（ちょうかいタイム）
 
-Backend API latihan listening bahasa Jepang. Stack: **Next.js 15 (App Router) + TypeScript**, data disimpan di file JSON (`data/materi.json`) sehingga mudah diedit manual tanpa database.
+Aplikasi latihan listening bahasa Jepang. Stack: **Next.js 15 (App Router) + TypeScript + Supabase** untuk database dan storage.
 
-## Menjalankan
+## Setup & Menjalankan
+
+### Quick Start (Local Development)
 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
 ```
 
-## Login admin
+⚠️ **Untuk fitur upload audio/cover bekerja**, Anda perlu setup Supabase terlebih dahulu. Lihat **[SUPABASE-SETUP.md](./SUPABASE-SETUP.md)** untuk panduan lengkap.
 
-Panel admin (`/admin`) dilindungi kata sandi. Bila belum masuk, halaman akan dialihkan ke `/login`.
+### Deploy ke Vercel
 
-| Variabel lingkungan | Default | Keterangan |
-|---|---|---|
-| `ADMIN_PASSWORD` | `choukai2026` | Kata sandi untuk masuk ke panel admin |
-| `AUTH_SECRET` | nilai dev bawaan | Kunci tanda-tangan cookie sesi — **wajib diganti di produksi** |
+Aplikasi ini siap deploy ke Vercel dengan fitur upload tetap berfungsi (menggunakan Supabase Storage).
 
-Buat `.env.local`:
+1. Push code ke GitHub
+2. Import project di Vercel
+3. Setup Supabase (lihat SUPABASE-SETUP.md)
+4. Tambahkan environment variables di Vercel Dashboard
+5. Deploy
+
+## Environment Variables
+
+Buat file `.env.local` untuk development (copy dari `.env.local.example`):
 
 ```bash
-ADMIN_PASSWORD=ganti-dengan-sandi-kuat
-AUTH_SECRET=string-acak-panjang
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=https://xxxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+
+# Admin Authentication
+ADMIN_PASSWORD=choukai2026
+AUTH_SECRET=change-this-secret-in-production
 ```
+
+Lihat **[SUPABASE-SETUP.md](./SUPABASE-SETUP.md)** untuk cara mendapatkan Supabase credentials.
 
 ## Endpoint
 

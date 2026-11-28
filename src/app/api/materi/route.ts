@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { readMateri, writeMateri, saveMateri } from "@/lib/store";
+import { readMateri, saveMateri, deleteMateri } from "@/lib/store";
 import { seedMateri } from "@/lib/seed";
 import type { MateriInput, Materi } from "@/lib/types";
 
@@ -47,18 +47,31 @@ export async function POST(req: Request) {
 }
 
 // PUT /api/materi — replace seluruh daftar (untuk edit massal / import)
+// Dengan Supabase, ini akan menghapus semua dan insert ulang
 export async function PUT(req: Request) {
   const body: unknown = await req.json();
   if (!Array.isArray(body)) {
     return NextResponse.json({ error: "harus berupa array materi" }, { status: 400 });
   }
+
+  // Hapus semua data existing
+  const existing = await readMateri();
+  for (const item of existing) {
+    await deleteMateri(item.id);
+  }
+
+  // Insert semua data baru
   const now = new Date().toISOString();
-  const items: Materi[] = (body as MateriInput[]).map((m, i) => ({
-    ...m,
-    id: m.id && m.id.trim().length > 0 ? m.id.trim() : `materi-${Date.now()}-${i}`,
-    createdAt: (m as Partial<Materi>).createdAt ?? now,
-    updatedAt: now,
-  }));
-  await writeMateri(items);
+  for (let i = 0; i < body.length; i++) {
+    const m = body[i] as MateriInput;
+    const materi: Materi = {
+      ...m,
+      id: m.id && m.id.trim().length > 0 ? m.id.trim() : `materi-${Date.now()}-${i}`,
+      createdAt: (m as Partial<Materi>).createdAt ?? now,
+      updatedAt: now,
+    };
+    await saveMateri(materi);
+  }
+
   return NextResponse.json(await readMateri());
 }

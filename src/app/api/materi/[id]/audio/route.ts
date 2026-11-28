@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import path from "path";
-import fs from "fs/promises";
+import { supabase } from "@/lib/supabase";
 import { getMateri, saveMateri } from "@/lib/store";
 
 type Params = { params: Promise<{ id: string }> };
@@ -8,9 +7,7 @@ type Params = { params: Promise<{ id: string }> };
 const MAX_SIZE = 25 * 1024 * 1024; // 25 MB
 const ALLOWED = new Set(["audio/mpeg", "audio/wav", "audio/x-wav", "audio/wave"]);
 
-const AUDIO_DIR = path.join(process.cwd(), "public", "audio");
-
-// POST /api/materi/[id]/audio — upload audio MP3/WAV untuk materi
+// POST /api/materi/[id]/audio — upload audio MP3/WAV ke Supabase Storage
 // Body: multipart/form-data, field "file"
 export async function POST(req: Request, { params }: Params) {
   const { id } = await params;
@@ -45,30 +42,57 @@ export async function POST(req: Request, { params }: Params) {
     return NextResponse.json({ error: "file terlalu besar (maks 25 MB)" }, { status: 413 });
   }
 
+  // Hapus audio lama jika ada
+  if (materi.audioUrl) {
+    const oldPath = materi.audioUrl.split("/").pop();
+    if (oldPath) {
+      await supabase.storage.from("audio").remove([oldPath]);
+    }
+  }
+
+  // Upload ke Supabase Storage
   const fileExt = type === "audio/mpeg" ? ".mp3" : type.startsWith("audio/wav") ? ".wav" : ext!;
-  const safeName = `${id.replace(/[^a-zA-Z0-9-_]/g, "")}${fileExt}`;
-  const destDir = path.join(AUDIO_DIR, safeName);
+  const safeName = `${id.replace(/[^a-zA-Z0-9-_]/g, "")}_${Date.now()}${fileExt}`;
+  const bytes = await file.arrayBuffer();
 
-  await fs.mkdir(path.dirname(destDir), { recursive: true });
-  const bytes = Buffer.from(await file.arrayBuffer());
-  await fs.writeFile(destDir, bytes);
+  const { data, error } = await supabase.storage
+    .from("audio")
+    .upload(safeName, bytes, {
+      contentType: type || "audio/mpeg",
+      upsert: false,
+    });
 
-  const audioUrl = `/audio/${safeName}`;
+  if (error) {
+    console.error("Supabase upload error:", error);
+    return NextResponse.json(
+      { error: "gagal upload file: " + error.message },
+      { status: 500 }
+    );
+  }
+
+  // Get public URL
+  const { data: urlData } = supabase.storage.from("audio").getPublicUrl(data.path);
+  const audioUrl = urlData.publicUrl;
+
   const updated = await saveMateri({ ...materi, audioUrl, updatedAt: new Date().toISOString() });
   return NextResponse.json({ audioUrl, materi: updated }, { status: 201 });
 }
 
-// DELETE /api/materi/[id]/audio — hapus audio yang terhubung
+// DELETE /api/materi/[id]/audio — hapus audio dari Supabase Storage
 export async function DELETE(_req: Request, { params }: Params) {
   const { id } = await params;
   const materi = await getMateri(id);
   if (!materi) {
     return NextResponse.json({ error: "materi tidak ditemukan" }, { status: 404 });
   }
-  if (materi.audioUrl?.startsWith("/audio/")) {
-    const filePath = path.join(process.cwd(), "public", materi.audioUrl);
-    await fs.rm(filePath, { force: true });
+
+  if (materi.audioUrl) {
+    const fileName = materi.audioUrl.split("/").pop();
+    if (fileName) {
+      await supabase.storage.from("audio").remove([fileName]);
+    }
   }
+
   const updated = await saveMateri({ ...materi, audioUrl: null, updatedAt: new Date().toISOString() });
   return NextResponse.json(updated);
 }
