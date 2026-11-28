@@ -1,0 +1,181 @@
+{
+  "theme_strategy": {
+    "mode": "light",
+    "concept": "Cute, Minimalist, Clean, Educational Japanese Listening Hub",
+    "description": "Japanese listening learning companion designed with Japanese stationery aesthetics (Zakka/kawaii minimalism), pastel sky blue primary, soft cream warm background, crisp white card surfaces, soft pastel pink cherry accent decor, and high-contrast dark indigo navy typography."
+  },
+  "colors": {
+    "palette_name": "Pastel Zakka Japanese Study Room",
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#FAF7F2",
+        "on_bg": "#1E2A38",
+        "on_bg_muted": "#5C6B7D"
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#1E2A38",
+        "on_bg_muted": "#5C6B7D",
+        "roles": {
+          "link": "#2563EB",
+          "error": "#DC2626",
+          "success": "#15803D"
+        }
+      },
+      {
+        "name": "header_glass",
+        "kind": "glass",
+        "contrast_against": "#FFFFFF",
+        "guarantee": "backdrop-blur-md bg-[#FAF7F2]/90 border-b border-[#E2E8F0]",
+        "on_bg": "#1E2A38",
+        "on_bg_muted": "#5C6B7D"
+      },
+      {
+        "name": "hero_banner",
+        "kind": "solid",
+        "bg": "#E8F2FA",
+        "on_bg": "#102A43",
+        "on_bg_muted": "#486581"
+      },
+      {
+        "name": "audio_player_card",
+        "kind": "solid",
+        "bg": "#F0F7FD",
+        "on_bg": "#102A43",
+        "on_bg_muted": "#486581"
+      },
+      {
+        "name": "bunpou_card",
+        "kind": "solid",
+        "bg": "#FDF2F4",
+        "on_bg": "#831843",
+        "on_bg_muted": "#9D174D"
+      },
+      {
+        "name": "kotoba_card",
+        "kind": "solid",
+        "bg": "#EFF6FF",
+        "on_bg": "#1E3A8A",
+        "on_bg_muted": "#1E40AF"
+      },
+      {
+        "name": "inverse",
+        "kind": "solid",
+        "bg": "#102A43",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#CBD5E1"
+      }
+    ],
+    "accent": "#F472B6",
+    "on_accent": "#831843",
+    "primary": "#38BDF8",
+    "primary_dark": "#0284C7",
+    "on_primary": "#FFFFFF",
+    "brand_pastel_blue": "#BAE6FD",
+    "brand_pastel_pink": "#FCE7F3",
+    "border_subtle": "#E2E8F0"
+  },
+  "typography": {
+    "font_family_japanese": "'Noto Sans JP Variable', 'Hiragino Sans', 'Yu Gothic', sans-serif",
+    "font_family_latin": "'Plus Jakarta Sans Variable', 'Inter Variable', sans-serif",
+    "font_family_heading": "'Plus Jakarta Sans Variable', 'Noto Sans JP Variable', sans-serif",
+    "scale_px": {
+      "display": 48,
+      "h1": 36,
+      "h2": 28,
+      "h3": 20,
+      "h4": 18,
+      "body": 16,
+      "caption": 14
+    },
+    "guidelines": "Japanese text should use generous line-height (leading-relaxed to leading-loose, 1.7-1.9) with clear furigana or hiragana aids. Indonesian explanations and UI controls use clean geometric sans (Plus Jakarta Sans / Inter). Large titles use bold rounded character with Japanese subtitle badges."
+  },
+  "entry_surfaces": {
+    "/": "split hero — brand logo + cute listening character + はじめる CTA left, interactive preview of 4 lessons card grid right",
+    "/practice/:id": "structured lesson screen — audio wave player top, context and MCQ card center with radio selection, sticky/reveal 'こたえと かいせつ' accordion/tabs below",
+    "/admin": "clean PIN-protected management deck — PIN modal gate, lesson CRUD table, question editor, transcript synchronizer, audio file uploader"
+  },
+  "grids_and_layouts": {
+    "container": "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8",
+    "lesson_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6",
+    "practice_layout": "max-w-4xl mx-auto space-y-8 py-8",
+    "tab_panels": "bg-white rounded-2xl p-6 sm:p-8 border border-sky-100 shadow-sm"
+  },
+  "motion": {
+    "hover_lift": "transition-transform duration-200 ease-out hover:-translate-y-1 hover:shadow-md",
+    "button_press": "active:scale-[0.98] transition-transform duration-100",
+    "reveal_transition": "animate-in fade-in slide-in-from-bottom-2 duration-300",
+    "audio_pulse": "animate-pulse"
+  },
+  "accessibility": {
+    "contrast_compliance": "WCAG AA minimum 4.5:1 ratio on all readable text",
+    "audio_controls": "Full keyboard navigation (Space for play/pause, Arrow keys for seek, R for replay) with ARIA live region announcing playback state",
+    "mcq_radios": "Accessible role='radiogroup' with distinct checked state, focus rings (#0284C7), and keyboard arrow navigation",
+    "furigana_support": "Proper <ruby><rt> tags or inline hiragana annotations for JLPT beginners"
+  },
+  "image_urls": [
+    {
+      "category": "hero_illustration_cultural",
+      "url": "https://images.pexels.com/photos/33368124/pexels-photo-33368124.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Mount Fuji framed by sakura cherry blossoms - represents iconic Japanese scenery for the landing hero banner and seasonal background card.",
+      "usage": "Landing page background accent & Japanese cultural badge"
+    },
+    {
+      "category": "lesson_watashi_no_ichinichi",
+      "url": "https://images.pexels.com/photos/32005277/pexels-photo-32005277.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Morning Japanese city cafe scene - represents 第3課 わたしの いちにち (My Daily Routine).",
+      "usage": "Lesson 1 Card thumbnail and header illustration"
+    },
+    {
+      "category": "lesson_natsu_yasumi",
+      "url": "https://images.pexels.com/photos/1480490/pexels-photo-1480490.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Traditional Kyoto summer scene with cotton candy and summer yukata - represents 第5課 なつやすみ (Summer Vacation).",
+      "usage": "Lesson 2 Card thumbnail and header illustration"
+    },
+    {
+      "category": "lesson_birthday_gift",
+      "url": "https://images.pexels.com/photos/37604267/pexels-photo-37604267.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Colorful traditional Japanese lantern and celebration patterns - represents 第7課 たんじょうび & ベトナムの おみやげ.",
+      "usage": "Lesson 3 & 4 Card thumbnails"
+    }
+  ],
+  "component_specs": {
+    "Header": {
+      "path": "frontend/src/components/Header.tsx",
+      "elements": "Logo (Choukai Time! / ちょうかいタイム with cute headphone mascot), Nav links (Beranda, Daftar Materi, Panduan Belajar, Kelola Admin), Sound Effect Toggle, Admin PIN quick-link"
+    },
+    "AudioPlayer": {
+      "path": "frontend/src/components/AudioPlayer.tsx",
+      "features": "HTML5 Web Audio player with synthesized Japanese speech fallback (SpeechSynthesisUtterance with ja-JP voice) if audio file is not uploaded yet ('Audio belum tersedia - menggunakan sintesis suara'), waveform scrubber, replay 5s, playback speed (0.75x, 1.0x, 1.25x), timestamp display"
+    },
+    "QuestionCard": {
+      "path": "frontend/src/components/QuestionCard.tsx",
+      "features": "Question text in Japanese + Indonesian instruction, Radio options A-D with furigana/romaji toggle, instant selection state without auto-submitting"
+    },
+    "ExplanationSection": {
+      "path": "frontend/src/components/ExplanationSection.tsx",
+      "tabs": [
+        "Kunci Jawaban (Answer key with explanation)",
+        "Naskah Percakapan (Speaker dialogue with Kanji, Hiragana reading, and Indonesian translation)",
+        "Penjelasan Situasi (Cultural context and dialogue nuance)",
+        "Tata Bahasa / 文法 (Grammar patterns with formulas and example sentences)",
+        "Kosakata / 言葉 (Vocabulary list with audio pronunciation helper, word type, meaning)"
+      ]
+    },
+    "AdminDrawer": {
+      "path": "frontend/src/components/AdminDrawer.tsx",
+      "features": "PIN validation (default '1234' with clear instruction), lesson editing dialog, MP3/WAV upload, question builder, grammar/vocab repeater forms"
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. Keep design clean, cute, and pastel-themed: use pastel sky blue (#E0F2FE, #38BDF8), pastel pink badge accents (#FCE7F3, #F472B6), soft cream background (#FAF7F2), white cards, and deep navy text (#1E2A38).",
+    "2. Provide ready-to-learn seed data in backend with the 4 complete lessons specified in the PRD: 第3課 わたしの いちにち, 第5課 なつやすみ, 第7課 たんじょうび, 第7課 ベトナムの おみやげ, with accurate Japanese scripts, Hiragana reading, Indonesian translation, bunpou cards, and kotoba cards.",
+    "3. Build a dual-mode Audio Player: If no MP3 audio file is uploaded for a lesson, gracefully provide an interactive Japanese Web Speech API TTS player ('Audio Percakapan Sintesis ja-JP') with play/pause/replay and speed controls, alongside an audio upload slot in Admin.",
+    "4. Ensure tab switcher in Explanation Section ('こたえと かいせつ') provides rich learning cards with clear color-coded badges for Bunpou (文法) and Kotoba (言葉).",
+    "5. Include full testids on interactive elements: data-testid='hero-start-button', data-testid='lesson-card-1', data-testid='audio-play-button', data-testid='option-a', data-testid='show-explanation-button', data-testid='admin-pin-input', etc."
+  ]
+}

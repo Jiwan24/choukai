@@ -1,0 +1,165 @@
+/* ============================================================
+   Choukai Time! — Global Styles
+   Direction: a Japanese study notebook / kamishibai print.
+   Paper and ink, hairline rules, sky and sakura used as marks
+   rather than washes. Nothing decorative that isn't doing a job.
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Paper + ink */
+  --paper: #FBF8F2;
+  --paper-raised: #FFFFFF;
+  --paper-sunk: #F3EEE4;
+  --ink: #1B2735;
+  --ink-soft: #4C5B72;
+  --ink-faint: #626F83;
+
+  /* Hairline rules (warm, paper-toned) */
+  --rule: #E7E1D6;
+  --rule-strong: #D6CEC0;
+
+  /* Sky — the primary mark colour */
+  --sky: #38BDF8;
+  --sky-deep: #0369A1;
+  --sky-wash: #E8F4FD;
+
+  /* Sakura — a rare second accent */
+  --sakura: #F472B6;
+  --sakura-deep: #9D174D;
+  --sakura-wash: #FCE7F3;
+
+  /* Feedback */
+  --ok: #15803D;
+  --err: #B91C1C;
+
+  /* Type: serif display + gothic body for Latin, rounded gothic for
+     Japanese script so kana and kanji read clearly and consistently. */
+  --font-body: var(--font-noto-sans), 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, system-ui, sans-serif;
+  --font-display: var(--font-noto-serif), 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+  --font-jp: 'Zen Maru Gothic', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
+
+  --max-w: 1120px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--paper);
+  /* A faint notebook dot grid, not a gradient. */
+  background-image: radial-gradient(rgba(27, 39, 53, 0.05) 1px, transparent 1.4px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  line-height: 1.7;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+input, select, textarea { font-family: inherit; }
+
+/* Visible, consistent keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--sky-deep);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+::selection {
+  background: var(--sky-wash);
+  color: var(--ink);
+}
+
+/* ── Keyframes (kept deliberately small) ──────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.4); }
+  50%      { transform: scaleY(1); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Range input ──────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 4px;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  margin-top: -5px;
+  border: 2px solid var(--paper-raised);
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--paper-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
