@@ -111,7 +111,7 @@ export default function MateriList({ items }: { items: MateriCardData[] }) {
         <ol className={styles.list}>
           {filtered.map((m, i) => {
             const p = progress[m.id];
-            const done = p ? p.total > 0 && p.correct === p.total : false;
+            const hasProgress = p && Object.keys(p.answers || {}).length > 0;
             return (
               <li key={m.id} className={styles.item}>
                 <Link href={`/materi/${m.id}`} className={styles.row}>
@@ -129,11 +129,9 @@ export default function MateriList({ items }: { items: MateriCardData[] }) {
                     <span className={styles.bab}>第{m.bab}課</span>
                     <span className={styles.title}>{m.judul}</span>
                     <span className={styles.desc}>{m.deskripsi || m.konteks}</span>
-                    {p && (
-                      <span
-                        className={`${styles.progressPill} ${done ? styles.progressDone : ''}`}
-                      >
-                        {done ? '✓ Selesai' : `Skor ${p.correct}/${p.total}`}
+                    {hasProgress && (
+                      <span className={styles.progressPill}>
+                        Sudah dimulai
                       </span>
                     )}
                   </span>

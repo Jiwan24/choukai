@@ -33,7 +33,6 @@ export default function PracticeClient({ materi, babLabel }: { materi: Materi; b
 
   const total = materi.questions.length;
   const answeredCount = materi.questions.filter((q) => answers[q.id]).length;
-  const correctCount = materi.questions.filter((q) => answers[q.id] === q.kunci).length;
   const hasQuestions = total > 0;
 
   // Pulihkan jawaban yang tersimpan saat halaman dibuka kembali.
@@ -48,8 +47,8 @@ export default function PracticeClient({ materi, babLabel }: { materi: Materi; b
   // Simpan progres setiap kali jawaban berubah.
   useEffect(() => {
     if (total === 0 || answeredCount === 0) return;
-    saveProgress(materi.id, { answers, correct: correctCount, total });
-  }, [answers, correctCount, total, answeredCount, materi.id]);
+    saveProgress(materi.id, { answers, total });
+  }, [answers, total, answeredCount, materi.id]);
 
   const selectAnswer = useCallback((qId: string, label: string) => {
     setAnswers((prev) => ({ ...prev, [qId]: label }));
@@ -58,12 +57,12 @@ export default function PracticeClient({ materi, babLabel }: { materi: Materi; b
   const handleReveal = useCallback(() => {
     setShowExplanation(true);
     if (total > 0) {
-      saveProgress(materi.id, { answers, correct: correctCount, total });
+      saveProgress(materi.id, { answers, total });
     }
     setTimeout(() => {
       document.getElementById('explanation-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 100);
-  }, [answers, correctCount, total, materi.id]);
+  }, [answers, total, materi.id]);
 
   const handleReset = useCallback(() => {
     clearProgress(materi.id);
@@ -185,11 +184,6 @@ export default function PracticeClient({ materi, babLabel }: { materi: Materi; b
 
             {hasQuestions && (
               <div className={styles.scoreRow}>
-                <div className={styles.scoreCard}>
-                  <span className={styles.scoreValue}>{correctCount}</span>
-                  <span className={styles.scoreTotal}>/ {total}</span>
-                  <span className={styles.scoreLabel}>jawaban benar</span>
-                </div>
                 <button type="button" className={styles.resetBtn} onClick={handleReset}>
                   Ulangi latihan
                 </button>

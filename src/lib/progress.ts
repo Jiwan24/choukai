@@ -3,8 +3,6 @@
 export interface MateriProgress {
   /** Jawaban terpilih per id soal, contoh: { q1: "B" } */
   answers: Record<string, string>;
-  /** Jumlah jawaban benar */
-  correct: number;
   /** Jumlah soal total saat disimpan */
   total: number;
   updatedAt: string;
