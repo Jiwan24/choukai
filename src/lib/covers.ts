@@ -19,5 +19,11 @@ const COVER_BY_ID: Record<string, string> = {
 
 /** URL cover yang dipakai: hasil unggahan admin, lalu peta bawaan, lalu default. */
 export function coverFor(m: Pick<Materi, "id" | "coverUrl">): string {
-  return m.coverUrl ?? COVER_BY_ID[m.id] ?? DEFAULT_COVER;
+  // Jika ada coverUrl dan valid (bukan string kosong atau 'null')
+  if (m.coverUrl && m.coverUrl !== 'null' && m.coverUrl.trim() !== '') {
+    return m.coverUrl;
+  }
+  
+  // Fallback ke cover bawaan per ID, atau default
+  return COVER_BY_ID[m.id] ?? DEFAULT_COVER;
 }
