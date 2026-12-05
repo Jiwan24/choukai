@@ -64,7 +64,7 @@ export default function MateriManagementPage() {
         `bab ${m.bab}`.includes(q) ||
         String(m.bab).includes(q) ||
         m.konteks.toLowerCase().includes(q) ||
-        m.kotoba.some((k) => `${k.jp} ${k.baca} ${k.arti}`.toLowerCase().includes(q)) ||
+        m.kotoba.some((k) => `${k.jp} ${k.arti}`.toLowerCase().includes(q)) ||
         m.bunpou.some((b) => b.pola.toLowerCase().includes(q));
       const matchFilter =
         filter === 'all' ||

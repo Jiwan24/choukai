@@ -267,9 +267,7 @@ export default function PracticeClient({ materi, babLabel }: { materi: Materi; b
                     {materi.kotoba.map((k, i) => (
                       <div key={i} className={styles.kotobaCard}>
                         <div className={styles.kotobaJp}>{k.jp}</div>
-                        <div className={styles.kotobaBaca}>{k.baca}</div>
                         <div className={styles.kotobaArti}>{k.arti}</div>
-                        {k.contoh && <div className={styles.kotobaContoh}>{k.contoh}</div>}
                       </div>
                     ))}
                   </div>

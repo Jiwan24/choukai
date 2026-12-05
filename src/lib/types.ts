@@ -43,12 +43,8 @@ export interface Bunpou {
 export interface Kotoba {
   /** Kosakata asli (boleh kanji) */
   jp: string;
-  /** Cara baca hiragana */
-  baca: string;
   /** Arti bahasa Indonesia */
   arti: string;
-  /** Contoh pemakaian dari naskah (opsional) */
-  contoh?: string;
 }
 
 export interface Materi {

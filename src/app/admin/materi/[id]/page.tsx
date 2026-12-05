@@ -712,7 +712,7 @@ export default function MateriEditorPage({ params }: { params: Params }) {
             <button
               type="button"
               className="adm-btn adm-btnGhost"
-              onClick={() => setForm((f) => ({ ...f, kotoba: [...f.kotoba, { jp: '', baca: '', arti: '', contoh: '' }] }))}
+              onClick={() => setForm((f) => ({ ...f, kotoba: [...f.kotoba, { jp: '', arti: '' }] }))}
             >
               + Tambah Kosakata
             </button>
@@ -733,20 +733,14 @@ export default function MateriEditorPage({ params }: { params: Params }) {
                 </button>
               </div>
               <div className="adm-repeatBody">
-                <div className="adm-grid3">
+                <div className="adm-grid2">
                   <Field label="Kata (JP)">
                     <input className="adm-text" value={k.jp} onChange={(e) => updateKotoba(i, { jp: e.target.value })} />
-                  </Field>
-                  <Field label="Baca">
-                    <input className="adm-text" value={k.baca} onChange={(e) => updateKotoba(i, { baca: e.target.value })} />
                   </Field>
                   <Field label="Arti">
                     <input className="adm-text" value={k.arti} onChange={(e) => updateKotoba(i, { arti: e.target.value })} />
                   </Field>
                 </div>
-                <Field label="Contoh pemakaian">
-                  <input className="adm-text" value={k.contoh ?? ''} onChange={(e) => updateKotoba(i, { contoh: e.target.value })} />
-                </Field>
               </div>
             </div>
           ))}

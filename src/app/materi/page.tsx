@@ -19,7 +19,7 @@ export default async function MateriPage() {
     const searchText = [
       m.judul,
       m.konteks,
-      ...m.kotoba.map((k) => `${k.jp} ${k.baca} ${k.arti}`),
+      ...m.kotoba.map((k) => `${k.jp} ${k.arti}`),
       ...m.bunpou.map((b) => b.pola),
     ]
       .join(' ')
