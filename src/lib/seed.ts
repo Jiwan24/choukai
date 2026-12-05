@@ -11,7 +11,6 @@ export const seedMateri: Materi[] = [
     id: "bab3-watashi-no-ichinichi",
     bab: 3,
     judul: "わたしの いちにち",
-    deskripsi: "けさから よるまでの いちにちの せいかつを ききます。",
     konteks:
       "さとうさん の いちにち を ききます。あさ おきて、がっこうへ いって、ばん ごはん を たべて、ねます。",
     coverUrl:
@@ -20,7 +19,6 @@ export const seedMateri: Materi[] = [
     draft: true,
     questions: [],
     naskah: [],
-    penjelasan: "",
     bunpou: [],
     kotoba: [],
     createdAt: now,
@@ -30,7 +28,6 @@ export const seedMateri: Materi[] = [
     id: "bab5-natsuyasumi",
     bab: 5,
     judul: "なつやすみ",
-    deskripsi: "かぞくと うみへ いった なつやすみの おはなしを ききます。",
     konteks:
       "なつやすみに かぞくと うみへ いきました。じゅんび から かえって くる までの おはなしです。",
     coverUrl:
@@ -39,7 +36,6 @@ export const seedMateri: Materi[] = [
     draft: true,
     questions: [],
     naskah: [],
-    penjelasan: "",
     bunpou: [],
     kotoba: [],
     createdAt: now,
@@ -49,7 +45,6 @@ export const seedMateri: Materi[] = [
     id: "bab7-tanjoubi",
     bab: 7,
     judul: "たんじょうび",
-    deskripsi: "マイケルさんの たんじょうびと プレゼントに ついての かいわです。",
     konteks:
       "マイケルさんの たんじょうびは いつですか。きょねんの たんじょうびに なにを もらいましたか。だれに もらいましたか。",
     coverUrl:
@@ -101,48 +96,39 @@ export const seedMateri: Materi[] = [
       {
         pembicara: "質問者",
         jp: "マイケルさんの誕生日はいつですか。",
-        yomi: "マイケルさんの たんじょうびは いつですか。",
         id: "Kapan ulang tahunmu, Michael?",
       },
       {
         pembicara: "マイケル",
         jp: "私の誕生日は9月9日です。",
-        yomi: "わたしの たんじょうびは くがつ ここのかです。",
         id: "Ulang tahun saya adalah 9 September.",
       },
       {
         pembicara: "質問者",
         jp: "去年の誕生日に何をもらいましたか。",
-        yomi: "きょねんの たんじょうびに なにを もらいましたか。",
         id: "Tahun lalu kamu menerima apa di hari ulang tahunmu?",
       },
       {
         pembicara: "マイケル",
         jp: "時計をもらいました。",
-        yomi: "とけいを もらいました。",
         id: "Saya menerima jam tangan.",
       },
       {
         pembicara: "質問者",
         jp: "誰にもらいましたか。",
-        yomi: "だれに もらいましたか。",
         id: "Dari siapa kamu menerimanya?",
       },
       {
         pembicara: "マイケル",
         jp: "父にもらいました。",
-        yomi: "ちちに もらいました。",
         id: "Saya menerimanya dari ayah.",
       },
       {
         pembicara: "質問者",
         jp: "それはよかったですね。",
-        yomi: "それは よかったですね。",
         id: "Wah, itu bagus sekali ya.",
       },
     ],
-    penjelasan:
-      "Percakapan ini adalah tanya jawab sederhana tentang ulang tahun. Seorang penanya menanyakan kepada Michael kapan ulang tahunnya, apa yang ia terima tahun lalu, dan dari siapa. Michael menjawab bahwa ulang tahunnya 9 September, tahun lalu ia menerima jam tangan dari ayahnya. Penanya merespons dengan menyampaikan rasa senang (それはよかったですね).",
     bunpou: [
       {
         pola: "〜は いつですか",
@@ -180,7 +166,6 @@ export const seedMateri: Materi[] = [
     id: "bab7-vietnam-omiyage",
     bab: 7,
     judul: "ベトナムの おみやげ",
-    deskripsi: "ともだちに ベトナムの おみやげを あげる かいわです。",
     konteks:
       "ともだちが ベトナムから かえって、キムさんに おみやげを あげます。それは コーヒー です。",
     coverUrl:
@@ -233,42 +218,34 @@ export const seedMateri: Materi[] = [
       {
         pembicara: "友人",
         jp: "キムさん、これはベトナムのお土産です。どうぞ。",
-        yomi: "キムさん、これは ベトナムの おみやげです。どうぞ。",
         id: "Kim, ini oleh-oleh dari Vietnam. Silakan.",
       },
       {
         pembicara: "キム",
         jp: "うわあ、ありがとうございます。何ですか。",
-        yomi: "うわあ、ありがとうございます。なんですか。",
         id: "Wah, terima kasih. Ini apa?",
       },
       {
         pembicara: "友人",
         jp: "ベトナムのコーヒーです。",
-        yomi: "ベトナムの コーヒーです。",
         id: "Ini kopi dari Vietnam.",
       },
       {
         pembicara: "友人",
         jp: "キムさんはコーヒーが好きですか。",
-        yomi: "キムさんは コーヒーが すきですか。",
         id: "Kim, apakah kamu suka kopi?",
       },
       {
         pembicara: "キム",
         jp: "ええ、大好きです。どうもありがとうございます。",
-        yomi: "ええ、だいすきです。どうも ありがとうございます。",
         id: "Ya, saya sangat suka. Terima kasih banyak.",
       },
       {
         pembicara: "友人",
         jp: "どういたしまして。",
-        yomi: "どういたしまして。",
         id: "Dengan senang hati (sama-sama).",
       },
     ],
-    penjelasan:
-      "Percakapan ini terjadi saat seorang teman memberikan oleh-oleh dari Vietnam kepada Kim. Isinya kopi Vietnam. Kim berterima kasih dan bertanya apa isinya. Sang teman menjelaskan bahwa itu kopi Vietnam dan menanyakan apakah Kim suka kopi. Kim menjawab sangat menyukainya dan berterima kasih lagi, lalu sang teman merespons dengan どういたしまして. Nama pemberi oleh-oleh tidak disebutkan dalam naskah.",
     bunpou: [
       {
         pola: "これは 〜です",

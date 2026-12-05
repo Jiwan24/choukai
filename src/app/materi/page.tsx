@@ -18,7 +18,6 @@ export default async function MateriPage() {
   const cards: MateriCardData[] = published.map((m) => {
     const searchText = [
       m.judul,
-      m.deskripsi,
       m.konteks,
       ...m.kotoba.map((k) => `${k.jp} ${k.baca} ${k.arti}`),
       ...m.bunpou.map((b) => b.pola),
@@ -30,7 +29,6 @@ export default async function MateriPage() {
       id: m.id,
       bab: m.bab,
       judul: m.judul,
-      deskripsi: m.deskripsi,
       konteks: m.konteks,
       coverUrl: coverFor(m),
       searchText,

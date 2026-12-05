@@ -15,14 +15,12 @@ const EMPTY_FORM: FormState = {
   id: '',
   bab: 0,
   judul: '',
-  deskripsi: '',
   konteks: '',
   coverUrl: null,
   audioUrl: null,
   draft: true,
   questions: [],
   naskah: [],
-  penjelasan: '',
   bunpou: [],
   kotoba: [],
 };
@@ -94,14 +92,12 @@ export default function MateriEditorPage({ params }: { params: Params }) {
             id: data.id,
             bab: data.bab,
             judul: data.judul,
-            deskripsi: data.deskripsi,
             konteks: data.konteks,
             coverUrl: data.coverUrl ?? null,
             audioUrl: data.audioUrl,
             draft: data.draft,
             questions: data.questions,
             naskah: data.naskah,
-            penjelasan: data.penjelasan,
             bunpou: data.bunpou,
             kotoba: data.kotoba,
           });
@@ -403,17 +399,6 @@ export default function MateriEditorPage({ params }: { params: Params }) {
           </div>
 
           <div className="adm-field" style={{ marginBottom: 14 }}>
-            <Field label="Deskripsi">
-              <textarea
-                className="adm-textarea"
-                value={form.deskripsi}
-                onChange={(e) => setField('deskripsi', e.target.value)}
-                placeholder="Ringkasan singkat untuk kartu materi."
-              />
-            </Field>
-          </div>
-
-          <div className="adm-field" style={{ marginBottom: 14 }}>
             <Field label="Konteks">
               <textarea
                 className="adm-textarea"
@@ -638,7 +623,7 @@ export default function MateriEditorPage({ params }: { params: Params }) {
             <button
               type="button"
               className="adm-btn adm-btnGhost"
-              onClick={() => setForm((f) => ({ ...f, naskah: [...f.naskah, { pembicara: '', jp: '', yomi: '', id: '' }] }))}
+              onClick={() => setForm((f) => ({ ...f, naskah: [...f.naskah, { pembicara: '', jp: '', id: '' }] }))}
             >
               + Tambah Baris
             </button>
@@ -665,33 +650,12 @@ export default function MateriEditorPage({ params }: { params: Params }) {
                 <Field label="Kalimat Jepang">
                   <input className="adm-text" value={line.jp} onChange={(e) => updateNaskah(i, { jp: e.target.value })} />
                 </Field>
-                <div className="adm-grid2">
-                  <Field label="Yomi (hiragana)">
-                    <input className="adm-text" value={line.yomi ?? ''} onChange={(e) => updateNaskah(i, { yomi: e.target.value })} />
-                  </Field>
-                  <Field label="Terjemahan Indonesia">
-                    <input className="adm-text" value={line.id} onChange={(e) => updateNaskah(i, { id: e.target.value })} />
-                  </Field>
-                </div>
+                <Field label="Terjemahan Indonesia">
+                  <input className="adm-text" value={line.id} onChange={(e) => updateNaskah(i, { id: e.target.value })} />
+                </Field>
               </div>
             </div>
           ))}
-        </section>
-
-        {/* ── Penjelasan ── */}
-        <section className="adm-fieldset">
-          <div className="adm-fieldsetHead">
-            <h2 className="adm-fieldsetTitle">Penjelasan</h2>
-          </div>
-          <Field label="Ringkasan pembahasan">
-            <textarea
-              className="adm-textarea"
-              style={{ minHeight: 120 }}
-              value={form.penjelasan}
-              onChange={(e) => setField('penjelasan', e.target.value)}
-              placeholder="Penjelasan isi percakapan dalam bahasa Indonesia."
-            />
-          </Field>
         </section>
 
         {/* ── Bunpou ── */}

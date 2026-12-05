@@ -11,12 +11,11 @@ import { coverFor } from '../../../lib/covers';
 import { clearProgress, readProgress, saveProgress } from '../../../lib/progress';
 import styles from './page.module.css';
 
-type TabKey = 'kunci' | 'naskah' | 'penjelasan' | 'bunpou' | 'kotoba';
+type TabKey = 'kunci' | 'naskah' | 'bunpou' | 'kotoba';
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: 'kunci',      label: 'Kunci jawaban' },
   { key: 'naskah',     label: 'Naskah' },
-  { key: 'penjelasan', label: 'Penjelasan' },
   { key: 'bunpou',     label: '文法 Bunpou' },
   { key: 'kotoba',     label: '言葉 Kotoba' },
 ];
@@ -96,7 +95,7 @@ export default function PracticeClient({ materi, babLabel }: { materi: Materi; b
         <header className={styles.header}>
           <span className={styles.babBadge}>{babLabel}</span>
           <h1 className={styles.title}>{materi.judul}</h1>
-          <p className={styles.konteks}>{materi.konteks || materi.deskripsi}</p>
+          <p className={styles.konteks}>{materi.konteks}</p>
         </header>
 
         <section className={styles.block}>
@@ -232,23 +231,12 @@ export default function PracticeClient({ materi, babLabel }: { materi: Materi; b
                       </span>
                       <div>
                         <div className={styles.lineJp}>{line.jp}</div>
-                        {line.yomi && <div className={styles.lineYomi}>{line.yomi}</div>}
                         <div className={styles.lineId}>{line.id}</div>
                       </div>
                     </div>
                   ))
                 ) : (
                   <div className={styles.emptyTab}>Naskah belum tersedia untuk materi ini.</div>
-                )}
-              </div>
-            )}
-
-            {activeTab === 'penjelasan' && (
-              <div>
-                {materi.penjelasan ? (
-                  <p className={styles.penjelasanCard}>{materi.penjelasan}</p>
-                ) : (
-                  <div className={styles.emptyTab}>Penjelasan belum tersedia untuk materi ini.</div>
                 )}
               </div>
             )}

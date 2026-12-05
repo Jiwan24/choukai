@@ -107,7 +107,7 @@ export default async function HomePage() {
                 </div>
                 <div className={styles.cardBody}>
                   <span className={styles.cardTitle}>{m.judul}</span>
-                  <span className={styles.cardDesc}>{m.deskripsi || m.konteks}</span>
+                  <span className={styles.cardDesc}>{m.konteks}</span>
                 </div>
               </Link>
             ))

@@ -63,7 +63,6 @@ export default function MateriManagementPage() {
         m.judul.toLowerCase().includes(q) ||
         `bab ${m.bab}`.includes(q) ||
         String(m.bab).includes(q) ||
-        m.deskripsi.toLowerCase().includes(q) ||
         m.konteks.toLowerCase().includes(q) ||
         m.kotoba.some((k) => `${k.jp} ${k.baca} ${k.arti}`.toLowerCase().includes(q)) ||
         m.bunpou.some((b) => b.pola.toLowerCase().includes(q));
@@ -272,7 +271,7 @@ export default function MateriManagementPage() {
               </div>
 
               <h3 className="adm-lessonTitle">{m.judul}</h3>
-              <p className="adm-lessonDesc">{m.deskripsi || 'Belum ada deskripsi.'}</p>
+              <p className="adm-lessonDesc">{m.konteks || 'Belum ada konteks.'}</p>
 
               <div className="adm-fileChip">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>

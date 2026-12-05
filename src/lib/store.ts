@@ -8,14 +8,12 @@ type MateriRow = {
   id: string;
   bab: number;
   judul: string;
-  deskripsi: string;
   konteks: string;
   cover_url: string | null;
   audio_url: string | null;
   draft: boolean;
   questions: any;
   naskah: any;
-  penjelasan: string;
   bunpou: any;
   kotoba: any;
   created_at: string;
@@ -27,14 +25,12 @@ function rowToMateri(row: MateriRow): Materi {
     id: row.id,
     bab: row.bab,
     judul: row.judul,
-    deskripsi: row.deskripsi,
     konteks: row.konteks,
     coverUrl: row.cover_url,
     audioUrl: row.audio_url,
     draft: row.draft,
     questions: row.questions || [],
     naskah: row.naskah || [],
-    penjelasan: row.penjelasan,
     bunpou: row.bunpou || [],
     kotoba: row.kotoba || [],
     createdAt: row.created_at,
@@ -47,14 +43,12 @@ function materiToRow(materi: Materi): Partial<MateriRow> {
     id: materi.id,
     bab: materi.bab,
     judul: materi.judul,
-    deskripsi: materi.deskripsi,
     konteks: materi.konteks,
     cover_url: materi.coverUrl,
     audio_url: materi.audioUrl,
     draft: materi.draft,
     questions: materi.questions,
     naskah: materi.naskah,
-    penjelasan: materi.penjelasan,
     bunpou: materi.bunpou,
     kotoba: materi.kotoba,
     updated_at: materi.updatedAt,

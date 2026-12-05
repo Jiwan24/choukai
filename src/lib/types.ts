@@ -25,8 +25,6 @@ export interface NaskahLine {
   pembicara: string;
   /** Naskah asli dengan kanji */
   jp: string;
-  /** Cara baca hiragana (opsional) */
-  yomi?: string;
   /** Terjemahan bahasa Indonesia per kalimat */
   id: string;
 }
@@ -59,8 +57,6 @@ export interface Materi {
   bab: number;
   /** Judul, contoh: わたしの いちにち */
   judul: string;
-  /** Deskripsi singkat untuk kartu materi */
-  deskripsi: string;
   /** Konteks cerita sebelum latihan */
   konteks: string;
   /** URL foto cover materi (relative ke server), diisi lewat upload atau manual. Null jika belum ada. */
@@ -71,7 +67,6 @@ export interface Materi {
   draft: boolean;
   questions: Question[];
   naskah: NaskahLine[];
-  penjelasan: string;
   bunpou: Bunpou[];
   kotoba: Kotoba[];
   updatedAt: string;

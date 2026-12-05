@@ -10,10 +10,9 @@ export interface MateriCardData {
   id: string;
   bab: number;
   judul: string;
-  deskripsi: string;
   konteks: string;
   coverUrl: string;
-  /** Teks gabungan untuk pencarian (judul, deskripsi, kotoba, bunpou). */
+  /** Teks gabungan untuk pencarian (judul, kotoba, bunpou). */
   searchText: string;
 }
 
@@ -37,7 +36,7 @@ export default function MateriList({ items }: { items: MateriCardData[] }) {
       const matchQuery =
         q.length === 0 ||
         it.judul.toLowerCase().includes(q) ||
-        it.deskripsi.toLowerCase().includes(q) ||
+        it.konteks.toLowerCase().includes(q) ||
         it.searchText.includes(q);
       const matchBab = bab === 'all' || it.bab === bab;
       return matchQuery && matchBab;
@@ -128,7 +127,7 @@ export default function MateriList({ items }: { items: MateriCardData[] }) {
                   <span className={styles.body}>
                     <span className={styles.bab}>第{m.bab}課</span>
                     <span className={styles.title}>{m.judul}</span>
-                    <span className={styles.desc}>{m.deskripsi || m.konteks}</span>
+                    <span className={styles.desc}>{m.konteks}</span>
                     {hasProgress && (
                       <span className={styles.progressPill}>
                         Sudah dimulai
